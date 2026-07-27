@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-23T15:10:10.432Z",
+  "generated_at": "2026-07-27T14:58:24.211Z",
   "subject": {
     "name": "冰冰小美",
     "xueqiu_user_id": "7143769715",
@@ -17,11 +17,11 @@
     "articles": 118,
     "framework_links": 83,
     "reported_official_podcasts": 2,
-    "timeline_2026": 1699,
+    "timeline_2026": 1704,
     "replies_baseline": 1512,
-    "replies_incremental": 430,
-    "replies_total": 1942,
-    "cutoff_date": "2026-07-22"
+    "replies_incremental": 432,
+    "replies_total": 1944,
+    "cutoff_date": "2026-07-25"
   },
   "segments": [
     {
@@ -119,6 +119,19 @@
       "sha256": "6d39d2db0fddc98c337e1d9f2f3e3f9f59ceaf7cf0e133c949f8eb68a6fdfce8"
     },
     {
+      "path": "references/sources/xueqiu/2026-timeline-2026-07-23-to-2026-07-25.json",
+      "origin": "output/bingbing_xiaomei_sync/xueqiu_7143769715_posts.json",
+      "kind": "timeline",
+      "stage": "incremental",
+      "from": "2026-07-23",
+      "through": "2026-07-25",
+      "records": 5,
+      "unique_ids": 5,
+      "min_date": "2026-07-25",
+      "max_date": "2026-07-25",
+      "sha256": "0b1a753dacb1e8f6b356e691f8547351ab82fb723bbcad3df439ded63c65372e"
+    },
+    {
       "path": "references/sources/xueqiu/2026-self-replies-2026-06-21-to-2026-06-30.json",
       "origin": "output/bingbing_xiaomei_2026_06_21_to_2026_07_01_self_replies/xueqiu_7143769715_self_replies.json",
       "kind": "replies",
@@ -169,6 +182,19 @@
       "min_date": "2026-07-21",
       "max_date": "2026-07-21",
       "sha256": "1411732deb73ddb789cf87dacc8cd7ccadb368a5ba38bb171ea045553b06f9cc"
+    },
+    {
+      "path": "references/sources/xueqiu/2026-self-replies-2026-07-23-to-2026-07-25.json",
+      "origin": "output/bingbing_xiaomei_sync/xueqiu_7143769715_replies_2026.json",
+      "kind": "replies",
+      "stage": "incremental",
+      "from": "2026-07-23",
+      "through": "2026-07-25",
+      "records": 2,
+      "unique_ids": 2,
+      "min_date": "2026-07-25",
+      "max_date": "2026-07-25",
+      "sha256": "9c9cf8ed519dbf9839de18e32ede12e577c1dfaa939573e2f820eec41992d4aa"
     },
     {
       "path": "references/sources/xueqiu/2026-self-replies-through-2026-06-20.json",
