@@ -74,7 +74,7 @@
 
 ## 4. 小美体系三要素视角
 
-来源：[小美体系三要素摘记](sources/xiaomei-three-elements.md)。
+来源：[小美体系三要素摘记](../sources/xiaomei-three-elements.md)。
 
 - 事实账本：
 - 竞争格局：

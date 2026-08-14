@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-27T22:59:07+08:00",
+  "generated_at": "2026-08-14T21:38:44+08:00",
   "skill": "SKILL.md",
-  "skill_sha256": "67cd17072461c71b61a1b7a7ade793da506da533779dd8d48806679ae0f3d53b",
+  "skill_sha256": "cf03ec53755669f4ae4e5000a8371cdec4023186d64273d229eb68fe14dd8c99",
   "claims": {
     "articles": 118,
     "framework_links": 83,
@@ -13,12 +13,11 @@
     "replies_total": 1944,
     "cutoff_date": "2026-07-25"
   },
-  "note": "2026-07-27 incremental refresh: corpus-manifest --refresh --write registered 5 new timeline posts (2026-07-23..25) + 2 replies, cutoff 07-22 -> 07-25. SKILL.md received additive-only update (one timeline row + one 待验证 attribution note for 离岸信托增税→财税改革→激活内需), no teardown of approved core framework.",
   "evidence": [
     {
       "path": "references/sources/corpus-manifest.json",
       "role": "corpus_manifest",
-      "sha256": "4398178792a228d72e8bdcae1c08cbae331e5dc28254c2521ca962e00ba7c4af"
+      "sha256": "c73187ea52b490a435c48bb8fd550bd7a38291cafe4929ac8da41ef79ef949d7"
     },
     {
       "path": "references/research/01-writings.md",

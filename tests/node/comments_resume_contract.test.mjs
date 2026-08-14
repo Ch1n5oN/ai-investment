@@ -10,7 +10,7 @@ import {
   resumeStartIndex,
   timelineFingerprint,
   upgradeRecoveryRecords,
-} from "../../scripts/xueqiu_comments_resume.mjs";
+} from "../../tools/xueqiu_comments_resume.mjs";
 
 const USER_ID = "7143769715";
 

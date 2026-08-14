@@ -1,31 +1,42 @@
 # AI Investment Research
 
-This repository collects public Xueqiu content and turns the research notes into local trading-perspective skills.
+This repository's core capability is a recurring pipeline that **incrementally updates Xiaomei's Xueqiu posts and the comment conversations under those posts, continuously refreshes the corpus, and re-distills the Xiaomei perspective skill**. The distilled skills under `.claude/skills/` are the *output* of that pipeline; `examples/` holds a downstream research application built on the Xiaomei skill.
 
-The current workflow is:
+The primary pipeline is:
 
-1. Fetch Xueqiu posts, articles, or selected post IDs.
-2. Save the raw material as JSON and Markdown.
-3. Distill the material into `.claude/skills/*` perspective skills.
-4. Use those skills as research assistants for A-share trading analysis.
+1. `npm run sync:xiaomei` — incrementally fetch Xiaomei's posts and comment threads (`scripts/xueqiu_edge_sync.mjs`, the canonical sync).
+2. `build_corpus_manifest.mjs` — fold the new incremental data into `references/sources/corpus-manifest.json`.
+3. Distill (女娲) — consume the corpus to produce/update `SKILL.md`.
+4. `validate_skill.mjs` — verify `SKILL.md` claims against the corpus manifest.
+5. Use the distilled skill as a research assistant (e.g. `examples/新国标产业思考/`).
 
 ## Repository Layout
 
 ```text
-scripts/
-  xueqiu_scraper.py           # Cookie-based Python scraper
-  xueqiu_incremental_sync.py  # Incremental posts/articles/self-replies sync
-  xueqiu_browser_scraper.mjs  # Chrome DevTools/browser-session scraper
-  xueqiu_edge_sync.mjs        # Primary recurring Edge/CDP sync
+scripts/                         # ★ Core engine: incremental Xueqiu ingestion pipeline
+  xueqiu_edge_sync.mjs        # Primary: recurring Edge/CDP sync (posts + comment threads)
+  xueqiu_browser_scraper.mjs  # Secondary: Chrome/DevTools CDP scraper (not the default)
+  xueqiu_scraper.py           # Fallback: cookie-based Python scraper
+  xueqiu_incremental_sync.py  # Fallback: Python incremental sync variant
+  xueqiu_smoke.mjs            # Ingestion smoke test (drives edge_sync)
+  bootstrap_skills.mjs        # Skill bootstrap / lock verification (`check:locks`)
   lib/                        # Shared time, storage, merge, and CDP primitives
 
+tools/                          # One-off recovery utilities (not recurring entrypoints)
+  xueqiu_comments_resume.mjs  # Legacy bounded recovery for comment threads
+  xueqiu_playwright_article_fetch.mjs # Legacy one-off Playwright article fetch
+
 output/                       # Local scraped data, ignored by git
-.claude/skills/               # Distilled local Claude skills
+.claude/skills/               # Distilled local Claude skills (primary product)
+examples/                     # Research applications built on the skills
 .agents/                      # Local skill/tool cache, ignored by git
 tests/                        # Offline Node and Python regression tests
 schemas/                      # Normalized record and sync report contracts
-docs/                         # Architecture, operations, and data governance
+docs/                         # Architecture, operations, data governance, and project structure
 ```
+
+The detailed ownership and placement rules are documented in
+[`docs/project-structure.md`](docs/project-structure.md).
 
 Tracked skills currently include:
 
@@ -126,6 +137,28 @@ exclusion from Skill snapshot hashes.
 
 The Python scraper sends requests with a Xueqiu login cookie.
 
+> **Default output is now wired into the corpus pipeline.** As of 2026-08-14,
+> `--output` defaults to `output/bingbing_xiaomei_sync` — the same directory
+> `xueqiu_edge_sync.mjs` writes to — so its normalized `posts`/`replies` output
+> is consumed directly by `build_corpus_manifest.mjs --refresh --write`. To
+> refresh Xiaomei's incremental corpus (posts + comment threads) with a cookie,
+> you only need:
+>
+> ```bash
+> chmod 600 /tmp/xueqiu_cookie.txt
+> python3 scripts/xueqiu_scraper.py \
+>   --user_id 7143769715 \
+>   --cookie-file /tmp/xueqiu_cookie.txt \
+>   --since-date 2026-07-26 \
+>   --replies
+> # then: node .claude/skills/bingbing-xiaomei-perspective/scripts/build_corpus_manifest.mjs --refresh --write
+> ```
+>
+> Notes: `--output`/`--user_id` defaults assume Xiaomei; when scraping other
+> users pass an explicit `--output` to avoid overwriting Xiaomei's corpus. The
+> `--mode articles`/`--mode ids` outputs target different manifest segments and
+> must NOT be written into `bingbing_xiaomei_sync`.
+
 Use a user-only cookie file for the fallback scraper:
 
 ```bash
@@ -143,8 +176,8 @@ Common examples:
 # Latest timeline posts
 python3 scripts/xueqiu_scraper.py --user_id 8469219487 --mode posts --pages 3 --count 10 --output output/dongge
 
-# Long-form articles
-python3 scripts/xueqiu_scraper.py --user_id 7143769715 --mode articles --pages 5 --count 10 --output output/bingbing_xiaomei
+# Long-form articles (full-history segment; do NOT write into bingbing_xiaomei_sync)
+python3 scripts/xueqiu_scraper.py --user_id 7143769715 --mode articles --pages 5 --count 10 --output output/bingbing_xiaomei_articles
 
 # Selected post IDs or full post URLs
 python3 scripts/xueqiu_scraper.py --user_id 7143769715 --mode ids --post-ids 244824585,https://xueqiu.com/7143769715/261946270 --output output/selected
@@ -155,7 +188,7 @@ python3 scripts/xueqiu_scraper.py --user_id 8469219487 --since-date 2026-04-01 -
 
 ## Incremental Sync Script
 
-`scripts/xueqiu_incremental_sync.py` is the script-first entrypoint for recurring updates.
+`scripts/xueqiu_incremental_sync.py` is the cookie-based **fallback** entrypoint for recurring updates (the primary recurring path is `xueqiu_edge_sync.mjs` via Edge/CDP; see `AGENTS.md`).
 It merges new timeline posts, article-list items, and self replies into stable files in one output directory.
 
 Common examples:
@@ -337,12 +370,12 @@ Supported modes:
 - `both`: posts and articles.
 - `ids`: selected post IDs or URLs.
 
-### Legacy recovery utilities
+### Legacy recovery utilities (now under `tools/`)
 
-`xueqiu_comments_resume.mjs` and `xueqiu_playwright_article_fetch.mjs` are kept
-for bounded recovery of historical comment scans or individual article pages.
-They are not recurring sync entrypoints. New reliability behavior belongs in
-the shared modules and `xueqiu_edge_sync.mjs`.
+`tools/xueqiu_comments_resume.mjs` and `tools/xueqiu_playwright_article_fetch.mjs`
+are one-off recovery utilities for bounded recovery of historical comment scans or
+individual article pages. They are not recurring sync entrypoints. New reliability
+behavior belongs in the shared modules and `xueqiu_edge_sync.mjs`.
 
 ## Output Format
 

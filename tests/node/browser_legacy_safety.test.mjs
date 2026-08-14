@@ -18,7 +18,7 @@ import {
   fetchNestedRepliesForComment,
   normalizeReply,
   resumeStartIndex,
-} from "../../scripts/xueqiu_comments_resume.mjs";
+} from "../../tools/xueqiu_comments_resume.mjs";
 import {
   assertOutsideRepository,
   cleanupUserDataDir,
@@ -27,7 +27,7 @@ import {
   isChallengePage,
   normalizeStatus as normalizePlaywrightStatus,
   parsePostReference,
-} from "../../scripts/xueqiu_playwright_article_fetch.mjs";
+} from "../../tools/xueqiu_playwright_article_fetch.mjs";
 
 function runtimeJson(value, { status = 200, contentType = "application/json" } = {}) {
   return {

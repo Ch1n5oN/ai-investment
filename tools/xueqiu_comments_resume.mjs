@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { CdpSession, sleep } from "./lib/cdp_session.mjs";
+import { CdpSession, sleep } from "../scripts/lib/cdp_session.mjs";
 import {
   RECORD_CONTRACT,
   SCHEMA_VERSION,
@@ -21,7 +21,7 @@ import {
   readJsonStrict,
   upgradeRecord,
   validateUserId,
-} from "./lib/xueqiu_core.mjs";
+} from "../scripts/lib/xueqiu_core.mjs";
 
 const LEGACY_RECORD_CONTRACT = "legacy_normalized_v1";
 const LEGACY_POST_FIELDS = new Set([
@@ -847,7 +847,7 @@ async function main() {
     booleans: ["help", "include-sub-replies"],
   });
   if (args.help) {
-    console.log(`Usage: node scripts/xueqiu_comments_resume.mjs [options]
+    console.log(`Usage: node tools/xueqiu_comments_resume.mjs [options]
 
 Legacy bounded recovery utility. Prefer xueqiu_edge_sync.mjs for recurring work.
 

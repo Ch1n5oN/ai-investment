@@ -17,7 +17,7 @@ import {
   parseArgs,
   upgradeRecord,
   validateUserId,
-} from "./lib/xueqiu_core.mjs";
+} from "../scripts/lib/xueqiu_core.mjs";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPOSITORY_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -394,7 +394,7 @@ async function main() {
     booleans: ["help"],
   });
   if (args.help) {
-    console.log(`Usage: node scripts/xueqiu_playwright_article_fetch.mjs [options]
+    console.log(`Usage: node tools/xueqiu_playwright_article_fetch.mjs [options]
 
 Legacy one-off article recovery utility.
 

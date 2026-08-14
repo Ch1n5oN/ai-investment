@@ -4,7 +4,7 @@
 用法：
 1. 登录雪球网站 https://xueqiu.com
 2. 打开浏览器开发者工具（F12）-> Network -> 找任意请求 -> 复制Cookie
-3. 将Cookie写入权限为600的文件后运行：python3 xueqiu_scraper.py --cookie-file /path/to/cookie.txt --user_id 8469219487
+3. 将Cookie写入权限为600的文件后运行：python3 xueqiu_scraper.py --cookie-file /path/to/cookie.txt（默认抓小美；懂哥加 --user_id 8469219487）
 """
 
 import argparse
@@ -1098,11 +1098,13 @@ def save_replies(replies, output_dir, user_id):
     """保存回复到文件"""
     os.makedirs(output_dir, exist_ok=True)
 
-    json_file = os.path.join(output_dir, f"xueqiu_{user_id}_replies.json")
+    # 文件名对齐主链路 xueqiu_edge_sync 产物（xueqiu_<uid>_replies_2026.json），
+    # 使 --refresh --write 能直接把它当 2026 回复源段消费。
+    json_file = os.path.join(output_dir, f"xueqiu_{user_id}_replies_2026.json")
     atomic_write_json(json_file, replies)
     print(f"已保存 {len(replies)} 条回复到 {json_file}")
 
-    md_file = os.path.join(output_dir, f"xueqiu_{user_id}_replies.md")
+    md_file = os.path.join(output_dir, f"xueqiu_{user_id}_replies_2026.md")
     lines = [
         f"# 雪球用户 {user_id} 回复评论抓取",
         "",
@@ -1239,11 +1241,19 @@ def build_parser():
     )
     parser.add_argument("--cookie", help="雪球网站的Cookie（登录后从浏览器获取）")
     parser.add_argument("--cookie-file", help="从文件读取Cookie；也可用环境变量 XUEQIU_COOKIE")
-    parser.add_argument("--user_id", type=valid_user_id, default="8469219487", help="用户ID（默认懂哥）")
+    parser.add_argument("--user_id", type=valid_user_id, default="7143769715", help="用户ID（默认小美；懂哥可显式传 8469219487）")
     parser.add_argument("--mode", choices=["posts", "articles", "both", "ids"], default="posts", help="抓取模式：主页帖子、专栏长文、两者、指定帖子ID")
     parser.add_argument("--pages", type=positive_int, default=3, help="抓取页数（每页10条）")
     parser.add_argument("--count", type=positive_int, default=10, help="每页数量")
-    parser.add_argument("--output", default="./output", help="输出目录")
+    # 默认输出目录对齐主链路 xueqiu_edge_sync 的产物目录（output/bingbing_xiaomei_sync），
+    # 使本 cookie 备援脚本产出的归一化文件能被 build_corpus_manifest.mjs --refresh --write 直接消费。
+    # 注意：该目录也是 edge_sync 的产出目录，二者产物同名会互相覆盖，请二选一运行；
+    # 抓取非小美用户时务必显式传独立的 --output，避免覆盖小美语料。
+    parser.add_argument(
+        "--output",
+        default="./output/bingbing_xiaomei_sync",
+        help="输出目录；默认对齐主链路 xueqiu_edge_sync 目录，使 --refresh --write 能直接消费",
+    )
     parser.add_argument("--delay", type=non_negative_float, default=3.0, help="请求间隔秒数（避免被封）")
     parser.add_argument("--since-date", type=valid_iso_date, help="只保留该日期及之后的内容，例如 2026-04-01")
     parser.add_argument("--post-ids", help="逗号分隔的帖子ID列表，配合 --mode ids 使用")
