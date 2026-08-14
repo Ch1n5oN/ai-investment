@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-08-14T13:53:21.131Z",
+  "generated_at": "2026-08-14T14:22:36.930Z",
   "subject": {
     "name": "冰冰小美",
     "xueqiu_user_id": "7143769715",
@@ -17,11 +17,11 @@
     "articles": 118,
     "framework_links": 83,
     "reported_official_podcasts": 2,
-    "timeline_2026": 1704,
+    "timeline_2026": 1749,
     "replies_baseline": 1512,
     "replies_incremental": 432,
     "replies_total": 1944,
-    "cutoff_date": "2026-07-25"
+    "cutoff_date": "2026-08-05"
   },
   "segments": [
     {
@@ -116,7 +116,7 @@
       "unique_ids": 54,
       "min_date": "2026-07-18",
       "max_date": "2026-07-22",
-      "sha256": "6d39d2db0fddc98c337e1d9f2f3e3f9f59ceaf7cf0e133c949f8eb68a6fdfce8"
+      "sha256": "a2790c02955e39941e4e524ee091142b9c5cf68131062f5053d11df1a13eea2e"
     },
     {
       "path": "references/sources/xueqiu/2026-timeline-2026-07-23-to-2026-07-25.json",
@@ -129,7 +129,20 @@
       "unique_ids": 5,
       "min_date": "2026-07-25",
       "max_date": "2026-07-25",
-      "sha256": "0b1a753dacb1e8f6b356e691f8547351ab82fb723bbcad3df439ded63c65372e"
+      "sha256": "c16ad43e9c368478539c96504eafb056fb27c5aa35cfa970f9237c61673f8103"
+    },
+    {
+      "path": "references/sources/xueqiu/2026-timeline-2026-07-26-to-2026-08-05.json",
+      "origin": "output/bingbing_xiaomei_cookie/xueqiu_7143769715_posts.json",
+      "kind": "timeline",
+      "stage": "incremental",
+      "from": "2026-07-26",
+      "through": "2026-08-05",
+      "records": 45,
+      "unique_ids": 45,
+      "min_date": "2026-07-28",
+      "max_date": "2026-08-05",
+      "sha256": "105f7879bc38512591c739124ced85e7f1086c7c3a0e1b967f19c5184b04cf7c"
     },
     {
       "path": "references/sources/xueqiu/2026-self-replies-2026-06-21-to-2026-06-30.json",

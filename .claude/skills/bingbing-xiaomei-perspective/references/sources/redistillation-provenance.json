@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-08-14T21:38:44+08:00",
+  "generated_at": "2026-08-14T22:22:53+08:00",
   "skill": "SKILL.md",
-  "skill_sha256": "cf03ec53755669f4ae4e5000a8371cdec4023186d64273d229eb68fe14dd8c99",
+  "skill_sha256": "c5ca02263b560b3f31ad97247ae64dbf260f24fca63bfd9f3fb243a0564a2ce1",
   "claims": {
     "articles": 118,
     "framework_links": 83,
     "reported_official_podcasts": 2,
-    "timeline_2026": 1704,
+    "timeline_2026": 1749,
     "replies_baseline": 1512,
     "replies_incremental": 432,
     "replies_total": 1944,
-    "cutoff_date": "2026-07-25"
+    "cutoff_date": "2026-08-05"
   },
   "evidence": [
     {
       "path": "references/sources/corpus-manifest.json",
       "role": "corpus_manifest",
-      "sha256": "c73187ea52b490a435c48bb8fd550bd7a38291cafe4929ac8da41ef79ef949d7"
+      "sha256": "78dccc7575262e1ee13279543b1e8a78a6195b42f5bef2e71d74efd92e437b98"
     },
     {
       "path": "references/research/01-writings.md",

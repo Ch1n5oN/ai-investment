@@ -1369,29 +1369,40 @@ def run_scrape(argv=None):
     if all_posts:
         print(f"\n总计抓取 {len(all_posts)} 条帖子")
 
-        # 抓取回复评论
+        # 抓取回复评论（评论接口异常如 WAF 不应丢弃已抓到的帖子）
         if args.replies:
-            collected_replies, replies_failed = scrape_replies_from_posts(
-                all_posts,
-                args.user_id,
-                cookie,
-                args.output,
-                args.delay,
-                reply_pages=args.reply_pages,
-                return_status=True,
-                persist=False,
-            )
-            request_failed = request_failed or replies_failed
+            try:
+                collected_replies, replies_failed = scrape_replies_from_posts(
+                    all_posts,
+                    args.user_id,
+                    cookie,
+                    args.output,
+                    args.delay,
+                    reply_pages=args.reply_pages,
+                    return_status=True,
+                    persist=False,
+                )
+                request_failed = request_failed or replies_failed
+            except Exception as exc:
+                request_failed = True
+                print(
+                    f"回复评论抓取异常（已保留帖子）：{type(exc).__name__}: {exc}",
+                    file=sys.stderr,
+                )
     else:
         print("\n未获取到任何帖子，请检查Cookie是否有效")
-    if request_failed:
-        print("部分请求失败：未写入本轮 corpus，请复核后重试。", file=sys.stderr)
-        return 2 if all_posts or valid_responses else 1
+
+    # 无论是否完整，先把已抓取的内容落盘：增量场景下分页截断/部分失败
+    # 仍是有价值的真实数据，不应因 request_failed 被整体丢弃（旧逻辑缺陷）。
     for mode, mode_posts in mode_results.items():
         if mode_posts:
             save_posts(mode_posts, args.output, args.user_id, suffix=mode)
     if collected_replies:
         save_replies(collected_replies, args.output, args.user_id)
+
+    if request_failed:
+        print("部分请求失败：已写入本轮已抓取内容，请复核后重试。", file=sys.stderr)
+        return 2 if all_posts or valid_responses else 1
     return 0
 
 

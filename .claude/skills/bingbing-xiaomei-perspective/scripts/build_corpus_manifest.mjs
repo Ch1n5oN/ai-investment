@@ -128,6 +128,14 @@ const generatedSegments = Object.freeze([
     through: "2026-07-25",
   },
   {
+    path: "references/sources/xueqiu/2026-timeline-2026-07-26-to-2026-08-05.json",
+    origin: "output/bingbing_xiaomei_cookie/xueqiu_7143769715_posts.json",
+    kind: "timeline",
+    stage: "incremental",
+    from: "2026-07-26",
+    through: "2026-08-05",
+  },
+  {
     path: "references/sources/xueqiu/2026-self-replies-2026-06-21-to-2026-06-30.json",
     origin: "output/bingbing_xiaomei_2026_06_21_to_2026_07_01_self_replies/xueqiu_7143769715_self_replies.json",
     kind: "replies",
